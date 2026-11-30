@@ -42,6 +42,13 @@ Referencia completa y corta: `sql/materiales_app_ethos.sql`. Copiá su estructur
 - Binds siempre; nada de SQL dinámico con concatenación de entradas del usuario.
 - Respuestas mínimas: solo las columnas que la pantalla muestra. Nada de fechas de nacimiento, montos u otros datos que la regla del endpoint excluya.
 - Tablas que administra el sitio (ej. `PERIODOS_POSTULACION`): solo lectura.
+- Ninguna variable `BOOLEAN` de PL/SQL dentro de una sentencia SQL: antes de Oracle 23ai no compila y deja INVALID el paquete entero. Banderas `VARCHAR2(1)`.
+- `p_error`: `OWA_UTIL.STATUS_LINE` antes de `MIME_HEADER`; si no, el cliente recibe 200 con `success:false`.
+
+## Compatibilidad y datos reales
+- No hay base de prueba: correr el script cambia producción en el acto, y los APK instalados siguen con el contrato viejo. **Un endpoint publicado no cambia de forma**: preferir campos nuevos opcionales o una ruta nueva.
+- Datos desalineados: la verificación los cuenta e **imprime** el `UPDATE`; no lo corre.
+- Nada de `DROP` / `TRUNCATE` / renombres / `DELETE` masivos sin aprobación explícita del usuario.
 
 ## DDL (tablas, columnas, índices)
 - Idempotente: comprobar en `USER_TABLES` / `USER_TAB_COLUMNS` / `USER_INDEXES` antes de crear.
@@ -50,4 +57,4 @@ Referencia completa y corta: `sql/materiales_app_ethos.sql`. Copiá su estructur
 
 ## Después
 - Documentar en `sql/README.md`: método, ruta, cabeceras, parámetros, ejemplo de respuesta, errores.
-- Avisar al usuario: "este cambio requiere ejecutar `sql/<archivo>.sql` en APEX".
+- Avisar al usuario: "este cambio requiere ejecutar `sql/<archivo>.sql` en APEX", y si el cliente lo necesita, **antes del push**.

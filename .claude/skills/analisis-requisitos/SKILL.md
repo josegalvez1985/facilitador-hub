@@ -11,6 +11,7 @@ Objetivo: que antes de programar estén claros el qué, el para quién y cómo s
 - ¿Quién lo usa? (facilitador en el celular, en la PWA, en escritorio; administrador del sitio).
 - ¿Qué tarea real resuelve? ¿Reemplaza una página APEX? (entonces: skill `portar-pagina-apex`).
 - ¿Qué existe hoy? Buscar en `src/`, `sql/`, `README.md` y `AGENTS.md` funciones parecidas o decisiones previas del usuario (las que tienen fecha en `AGENTS.md` no se discuten).
+- Separar hechos (lo que dice el código o el usuario) de supuestos.
 
 ## 2. Escribir
 ```
@@ -22,10 +23,10 @@ Requisitos:
   R1. …
 Criterios de aceptación (verificables):
   CA1. Dado <situación>, cuando <acción>, entonces <resultado visible>.
-  … incluir: sin facilitador, sin conexión, vacío, error del servidor, período cerrado, Android y PWA.
+  … incluir: sin facilitador, sin conexión, token vencido, vacío, error del servidor, período cerrado, Android y PWA, claro y oscuro.
 Datos: endpoints existentes que sirven / endpoint nuevo / tablas que faltan conocer.
 Reglas de AGENTS.md que aplican: …
-Riesgos: …
+Riesgos: … (endpoint publicado que cambia de forma con APK viejos instalados, tablas compartidas con APEX o el sitio, componentes compartidos)
 Preguntas para el usuario: …
 ```
 
@@ -34,7 +35,7 @@ Preguntas para el usuario: …
 |---|---|---|---|---|
 - Orden típico: análisis → backend (script SQL) → cliente → manual → revisión.
 - Tareas en paralelo solo si no tocan los mismos archivos.
-- Marcar lo que necesita que el usuario ejecute un script en APEX o instale un APK nuevo.
+- Marcar lo que necesita que el usuario ejecute un script en APEX (antes del push) o instale un APK nuevo.
 
 ## 4. Decidir
 - Si hay preguntas que bloquean, hacerlas antes de implementar (máximo las necesarias, cada una con una opción recomendada).

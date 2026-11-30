@@ -45,3 +45,8 @@ Del export extraer, por región y proceso:
 - [ ] `npm run typecheck` y `npx eslint <archivos cambiados>`. Tests solo si el usuario los pidió.
 - [ ] Revisión del diff (`code-reviewer`).
 - [ ] Entrega: qué se portó, diferencias deliberadas con APEX, script SQL pendiente de ejecutar, cómo probarlo a mano, si hace falta APK nuevo.
+
+## 7. Orden de publicación
+1. El usuario corre `sql/<archivo>.sql` en APEX (y sus dependencias, en orden) y confirma la salida (`[OK]`, handlers publicados).
+2. Recién entonces, y solo si el usuario lo pide, commit + push a `main` (publica la web y un APK nuevo): skill `preparar-publicacion`.
+3. Verificar en https://facilitadoresfc.online y en el APK del run nuevo.

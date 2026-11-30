@@ -1,6 +1,6 @@
 ---
 name: registrar-decision
-description: Registra una decisión técnica o de producto del usuario (o una lección aprendida de un error) en AGENTS.md, con fecha y motivo, en el estilo del proyecto, para que ningún agente la "corrija" después. Usar cuando el usuario decide algo que cambia o hace excepción a una regla, elige entre alternativas, o cuando un error revela una regla nueva.
+description: Registra una decisión técnica o de producto del usuario (o una lección aprendida de un error) en AGENTS.md, con fecha y motivo, en el estilo del proyecto, para que ningún agente la "corrija" después, y sincroniza los agentes y skills que la repiten. Usar cuando el usuario decide algo que cambia o hace excepción a una regla, elige entre alternativas, pide algo "a partir de ahora", o cuando un error revela una regla nueva.
 ---
 
 # Registrar una decisión
@@ -20,8 +20,10 @@ En este proyecto las decisiones viven en `AGENTS.md`, junto a la regla que afect
    - Lección: `… on an existing template it replaces it and deletes its handlers … This happened to \`mis-facturas\`.`
 3. Usar la fecha actual del sistema (formato `DD/MM/YYYY`).
 4. Si la decisión contradice algo escrito, **reemplazar** la regla vieja; no dejar dos reglas en conflicto.
-5. Si también la deben conocer los agentes especializados, revisar si el cuerpo de algún archivo en `.claude/agents/` o `.claude/skills/` dice lo contrario y actualizarlo.
-6. Mostrarle al usuario el texto agregado o cambiado.
+5. Sincronizar en el mismo cambio: `grep -rn "<palabra clave>" CLAUDE.md README.md sql/README.md .claude/agents .claude/skills` y actualizar cada agente o skill que diga lo contrario.
+   - Si la regla nace de un error: sumar la fila a la tabla de fallas conocidas de `depuracion-sistematica`.
+   - Si cambia lo que ve o hace el facilitador: avisar para que `manual-writer` actualice el manual.
+6. Mostrarle al usuario el texto agregado o cambiado y la lista de archivos sincronizados.
 
 ## No
 - No registrar decisiones que el usuario no tomó ("por buena práctica").

@@ -31,14 +31,18 @@ docs/guia-equipo-agentes-claude.md     ← esta guía, versionada
 │   ├── apex-porter.md            opus    solo lectura   ← específico de modernización APEX
 │   ├── mobile-native.md          sonnet  edita          ← específico de apps Expo/Android
 │   └── manual-writer.md          sonnet  edita el manual del usuario final
-└── skills/                            ← 7 procedimientos
+└── skills/                            ← 11 procedimientos
     ├── portar-pagina-apex/SKILL.md     ← específico de modernización APEX
     ├── plsql-ords/SKILL.md             ← específico de Oracle/ORDS
     ├── pantalla-expo/SKILL.md          ← específico de Expo/React Native
+    ├── build-apk/SKILL.md              ← específico de Expo/Android + GitHub Actions
     ├── analisis-requisitos/SKILL.md    ← universal
     ├── depuracion-sistematica/SKILL.md ← universal + tabla de fallas del proyecto
     ├── registrar-decision/SKILL.md     ← universal
-    └── preparar-publicacion/SKILL.md   ← universal + pipeline del proyecto
+    ├── preparar-publicacion/SKILL.md   ← universal + pipeline del proyecto
+    ├── validar-cambios/SKILL.md        ← universal + comandos del proyecto
+    ├── seguridad-app/SKILL.md          ← universal + superficie del proyecto
+    └── documentar-cambios/SKILL.md     ← universal + mapa de documentos del proyecto
 ```
 
 Nada de esto toca código, dependencias, base de datos ni infraestructura: son solo archivos de configuración de Claude Code.
@@ -449,10 +453,14 @@ En el frontmatter del agente: `skills: a, b`. Usado en facilitador-hub:
 | backend-developer | plsql-ords |
 | database-architect | plsql-ords |
 | api-specialist | plsql-ords, pantalla-expo |
-| frontend-developer | pantalla-expo |
+| frontend-developer | pantalla-expo, validar-cambios |
 | mobile-native | pantalla-expo, depuracion-sistematica |
-| qa-engineer | depuracion-sistematica |
-| devops-engineer | preparar-publicacion |
+| qa-engineer | depuracion-sistematica, validar-cambios |
+| devops-engineer | preparar-publicacion, build-apk |
+| code-reviewer | validar-cambios |
+| security-engineer | seguridad-app |
+| technical-writer | documentar-cambios |
+| ux-ui-designer | pantalla-expo |
 
 ---
 

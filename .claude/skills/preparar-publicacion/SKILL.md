@@ -36,6 +36,16 @@ Un push a `main` dispara `.github/workflows/web.yml` (PWA en https://facilitador
 - Si hace falta reinstalar o actualizar el APK.
 - Pedir confirmación: "¿Hago push a main?" Después del push, revisar los workflows con `gh run list --limit 2` y `gh run view <id>` e informar el resultado real.
 
+## Verificar que llegó
+- `gh run list --limit 4` y `gh run watch <id>` (o `gh run view <id> --log-failed` si falló): los runs **Web** y **APK** del commit esperado, en verde. Informar el resultado real.
+- Abrir https://facilitadoresfc.online con recarga forzada (la PWA puede mostrar la versión anterior hasta recargar).
+- APK: skill `build-apk` → sección "Verificar que salió".
+- Antes de diagnosticar "no funciona en producción", confirmar que el código está publicado.
+
+## Prohibido sin aprobación explícita
+Push, `gh workflow run`, `gh run rerun`, cambiar Settings de GitHub o el DNS, borrar releases, artefactos o environments.
+
 ## Rollback
 - Web: `git revert <commit>` + push (vuelve a publicar la versión anterior en Pages).
 - APK: publicar un APK nuevo con el revert; no se puede bajar el `versionCode`.
+- Un `.sql` no se revierte con git: necesita su script de rollback, que corre el usuario en APEX.

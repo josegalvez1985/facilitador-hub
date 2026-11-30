@@ -160,7 +160,11 @@ La sesión principal hace de coordinadora: decide qué agentes intervienen, les 
 | `analisis-requisitos` | Antes de pedidos amplios o ambiguos |
 | `depuracion-sistematica` | Cuando algo falla; incluye la tabla de fallas ya conocidas |
 | `registrar-decision` | Cuando se decide algo que cambia una regla → `AGENTS.md` |
-| `preparar-publicacion` | Antes de un push a `main` (que publica la web y el APK) |
+| `preparar-publicacion` | Antes de un push a `main` (que publica la web y el APK), verificación y vuelta atrás |
+| `build-apk` | Cuándo hace falta un APK nuevo y cómo se obtiene |
+| `validar-cambios` | Al terminar un cambio: qué se corre y cómo se informa |
+| `seguridad-app` | Checklist de seguridad de la app |
+| `documentar-cambios` | Dónde se documenta cada tipo de cambio |
 
 Para cuidar el consumo, [CLAUDE.md](CLAUDE.md) tiene una **política de optimización**: las tareas simples se resuelven sin agentes, no se usan dos agentes para lo mismo, `opus` queda para decisiones complejas y auditorías, y los agentes devuelven resúmenes.
 

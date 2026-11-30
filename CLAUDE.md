@@ -36,7 +36,11 @@ Procedimientos que usan tanto la sesión principal como los agentes (los que fig
 | `analisis-requisitos` | Pedidos amplios o ambiguos, antes de implementar |
 | `depuracion-sistematica` | Algo falla, no carga, se congela o difiere entre Android y web |
 | `registrar-decision` | El usuario decide algo o un error revela una regla nueva → `AGENTS.md` |
-| `preparar-publicacion` | Antes de push a `main` / APK nuevo (no publica solo) |
+| `preparar-publicacion` | Antes de push a `main`; verificar que llegó y volver atrás (no publica solo) |
+| `build-apk` | Cuándo hace falta un APK nuevo y cómo sale (workflow → release `apk-latest`) |
+| `validar-cambios` | Al terminar un cambio: typecheck + ESLint, qué no se puede verificar, formato del reporte |
+| `seguridad-app` | Checklist de seguridad del proyecto (sesión, aislamiento, datos, Cloudinary, secretos) |
+| `documentar-cambios` | Dónde va cada documentación (README, `sql/README.md`, `AGENTS.md`, manual) |
 
 Además están los skills integrados de Claude Code: `/code-review`, `/security-review`, `/simplify`; y para crear o mejorar skills, `skill-creator`.
 

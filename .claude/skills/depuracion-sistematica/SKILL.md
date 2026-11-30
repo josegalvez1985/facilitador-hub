@@ -11,6 +11,7 @@ No corregir a ciegas. Una hipótesis por vez, con evidencia.
 - Qué se ve (mensaje literal, captura), en qué pantalla, desde cuándo.
 - Dónde: APK Android, PWA en iPhone, web escritorio. ¿Pasa en las otras?
 - ¿Cambió algo? `git log --oneline -10`, `git diff`, ¿se corrió o no un script SQL?, ¿APK viejo?
+- ¿Está publicado lo que creemos? `git log origin/main --oneline -5` y `gh run list --limit 5` (¿push hecho, run en verde?); en la PWA, recarga forzada; en Android, ¿tiene instalado el APK de ese run?
 
 ## 2. Primero, las fallas conocidas
 | Síntoma | Causa conocida | Dónde mirar |
@@ -28,6 +29,10 @@ No corregir a ciegas. Una hipótesis por vez, con evidencia.
 | Cambio en `.env` sin efecto | `EXPO_PUBLIC_*` se inlinea al compilar | `npx expo start --clear` o build nuevo |
 | Paquete nativo "no encontrado" en el APK | módulo agregado sin APK nuevo | construir APK |
 | Compila con errores un paquete PL/SQL | constantes/tipos declarados después de procedimientos | cuerpo del paquete |
+| Paquete INVALID con un `BOOLEAN` dentro de un SQL | Oracle anterior a 23ai no acepta `BOOLEAN` de PL/SQL en SQL | usar banderas `VARCHAR2(1)` |
+| 405 en una ruta nueva (`POST` o `GET <area>/<accion>`) | el script no se corrió y ORDS la toma como `<area>/:id`, que no tiene ese método | `USER_ORDS_TEMPLATES` + `USER_ORDS_HANDLERS`; ¿se ejecutó el `.sql`? |
+| 200 con `success:false` en vez del error esperado | `p_error` llama a `STATUS_LINE` después de `MIME_HEADER` | `p_error` del paquete |
+| 500 genérico de ORDS | excepción no capturada en el paquete | `EXCEPTION WHEN OTHERS` del procedimiento |
 
 ## 3. Reproducir
 - Pasos mínimos y estables. Si depende del backend real, pedir al usuario la respuesta JSON o el mensaje de la red; no llamar a producción por cuenta propia.
