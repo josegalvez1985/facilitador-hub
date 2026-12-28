@@ -345,10 +345,15 @@ export function documentosRequeridos(d: Datos): Documento[] {
     const estado = d[campoNivel(n.nivel, 'estado')];
     if (!pideTitulo(estado)) continue;
     const cursando = estado === 'CURSANDO';
+    // La factura de la cuota se acepta solo en tecnicatura y licenciatura (Jose, 28/12/2026).
+    const constancia =
+      n.nivel === 'tecnico' || n.nivel === 'licenciatura'
+        ? 'Constancia, certificado de estudios o factura de la cuota, de este año.'
+        : 'Una constancia de que estás cursando, de este año.';
     docs.push({
       campo: `${n.nivel}_doc_url`,
       titulo: `${cursando ? 'Constancia de estudios' : 'Título'}: ${n.titulo.toLowerCase()}`,
-      ayuda: cursando ? 'Una constancia de que estás cursando, de este año.' : 'El título o el certificado de que terminaste.',
+      ayuda: cursando ? constancia : 'El título o el certificado de que terminaste.',
       soloFoto: false,
     });
   }

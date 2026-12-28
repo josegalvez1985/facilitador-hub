@@ -189,7 +189,7 @@ Acá te postulás para el año lectivo: para seguir como facilitador, o para emp
 6. Tocá **Enviar postulación**.
 
 - **Ubicación de tu casa**: si estás en tu casa, tocá **Usar mi ubicación**. Si no, abrí Google Maps, buscá tu casa, tocá **Compartir** y pegá el enlace.
-- **Documentos**: son obligatorios. Siempre se piden una **foto tipo carnet**, tu **cédula de los dos lados**, tu **currículum (CV)**, el **certificado de no agresor** y los certificados de **antecedentes judiciales** y **policiales**. Además, de cada estudio que terminaste se pide el **título**, y del que estás cursando, una **constancia de estudios**.
+- **Documentos**: son obligatorios. Siempre se piden una **foto tipo carnet**, tu **cédula de los dos lados**, tu **currículum (CV)**, el **certificado de no agresor** y los certificados de **antecedentes judiciales** y **policiales**. Además, de cada estudio que terminaste se pide el **título**, y del que estás cursando, una **constancia de estudios** de este año. Si es una tecnicatura o una licenciatura, también sirve un **certificado de estudios** o la **factura de la cuota**.
   - Para cada uno tocá **Sacar foto**, **Galería** o **PDF**. Se sube enseguida y aparece una marca verde. La foto carnet va solo en foto.
   - Cuando un documento ya está subido ves **Ver**, **Reemplazar** y **Quitar**. **Reemplazar** despliega **Sacar foto**, **Galería** y **PDF** (la foto carnet, solo foto): el anterior se borra al elegir el nuevo. Si la miniatura no carga, se ve un ícono de documento.
   - Si ya habías enviado la postulación, el documento anterior se borra recién cuando guardás los cambios.
