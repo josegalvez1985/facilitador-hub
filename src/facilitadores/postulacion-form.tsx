@@ -929,7 +929,7 @@ function PasoDisponibilidad({ d, set, errores, disabled }: CtxPaso) {
   };
   return (
     <Seccion titulo="¿Cuándo podés trabajar?" icono={CalendarClock}>
-      <Pregunta etiqueta="Días disponibles" error={errores.dias_disponibles} ayuda="Tocá todos los días que tenés libres.">
+      <Pregunta etiqueta="Días disponibles" error={errores.dias_disponibles} ayuda="Tocá días disponibles.">
         <View style={s.dias}>
           {DIAS.map((o) => {
             const sel = d.dias_disponibles.includes(o.valor);
