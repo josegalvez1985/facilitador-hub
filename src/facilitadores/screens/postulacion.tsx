@@ -12,6 +12,7 @@ import { CalendarX2, Check, CircleCheck, ClipboardPen, Copy, Pencil, RefreshCw, 
 
 import { useSession } from '../auth/session';
 import { AvancePostulacion, avisoDe, DetalleFaltantes, PildoraPlazo, TarjetaAviso, useFijarAviso } from '../aviso-postulacion';
+import { ContratoCard } from '../contrato-card';
 import { FormularioPostulacion, Resumen } from '../postulacion-form';
 import {
   borrarBorrador,
@@ -216,9 +217,9 @@ export function PostulacionScreen() {
               <CircleCheck size={26} color={colors.success} />
             </View>
             <View style={{ flex: 1, gap: 4 }}>
-              <Badge tone="success" label="ENVIADA" />
+              <Badge tone="success" label={e.contrato ? 'APROBADA' : 'ENVIADA'} />
               <Text weight="bold" size={18}>
-                Tu postulación {e.anio} está enviada
+                Tu postulación {e.anio} está {e.contrato ? 'aprobada' : 'enviada'}
               </Text>
               {p.fechaRegistro ? (
                 <Text size={12} color={colors.mutedForeground}>
@@ -230,6 +231,7 @@ export function PostulacionScreen() {
               </Text>
             </View>
           </Card>
+          {e.contrato && <ContratoCard contrato={e.contrato} />}
           {e.abierta && (
           <View style={s.acciones}>
             <Button icon={Pencil} label={borrador ? 'Seguir corrigiendo' : 'Corregir mi postulación'} onPress={() => setForm(borrador ? { datos: borrador.datos, paso: pasoParaRetomar(borrador.datos), alcanzado: PASOS.length - 1 } : { datos: { ...p.datos, acepta_proceso: 'DE_ACUERDO' }, paso: 1 })} />

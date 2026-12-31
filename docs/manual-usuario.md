@@ -207,6 +207,17 @@ Acá te postulás para el año lectivo: para seguir como facilitador, o para emp
 
 > Para postularte tenés que estar de acuerdo con el proceso. Si elegís **No estoy de acuerdo**, no se envía nada.
 
+### Tu contrato
+
+Cuando la coordinación **aprueba** tu postulación y quedás activo como facilitador, en **Mi postulación** aparece la tarjeta **Tu contrato** con tu contrato de prestación de servicios y el Manual de Funciones.
+
+1. Tocá **Descargar contrato** para guardarlo, o **Ver PDF** para abrirlo.
+2. Leelo y revisá que tu nombre, tu cédula y tu dirección estén bien.
+3. Imprimilo en dos ejemplares y firmalo a mano: sale sin ninguna firma.
+
+- Si falta algún dato, la tarjeta te avisa y en el contrato sale una línea en blanco. Pedile a tu coordinador que lo complete, o escribilo a mano.
+- Si la tarjeta no aparece, tu postulación todavía no está aprobada. Tocá el botón de actualizar, arriba, para volver a mirar.
+
 ## Mi perfil
 
 - **Rol**: te muestra si sos **Facilitador/a** o **Postulante** (también en el Menú).

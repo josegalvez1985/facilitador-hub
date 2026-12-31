@@ -20,6 +20,7 @@ import { authFetch, ErrorApi } from './auth/api';
 import { subirACloudinary, type ArchivoLocal } from './cloudinary';
 import { esPdf, miniatura, tomarFoto } from './facturas';
 import { hoy } from './fechas';
+import type { DatosContrato } from './formularios/contrato';
 import { ErrorDeCampo } from './intervenciones';
 
 /* ------------------------------------------------------------------------- */
@@ -655,6 +656,8 @@ export type EstadoPostulacion = {
   anterior: Postulacion | null;
   /** Lo guardado sin terminar este año (en el servidor, POSTULANTES_FAC_BORRADORES). */
   guardada: Guardada | null;
+  /** Los datos del contrato: solo si la aprobaron y el facilitador está activo (lo decide el servidor). */
+  contrato: DatosContrato | null;
 };
 
 /** Postulación guardada sin terminar: lo cargado, el paso donde quedó y cuándo (hora de Paraguay). */
@@ -784,6 +787,10 @@ export async function cargarPostulacion(): Promise<EstadoPostulacion> {
     postulacion: postulacionDe(r.postulacion),
     anterior: postulacionDe(r.anterior),
     guardada: guardadaDe(r.borrador),
+    contrato: (() => {
+      const c = obj(r.contrato);
+      return c ? { anio: s(c.anio), nombre: s(c.nombre), cedula: s(c.cedula), direccion: s(c.direccion), ciudad: s(c.ciudad) } : null;
+    })(),
   };
 }
 

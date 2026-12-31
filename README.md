@@ -322,6 +322,15 @@ Cualquier usuario con sesión se postula para el **año lectivo actual**, sea fa
   - `UBICACION_DOMICILIO` se guarda como `latitud, longitud` o como el enlace de Google Maps.
 - **Pendiente:** el texto del paso **El proceso** es general. Hay que reemplazarlo por las etapas y los requisitos reales de la fundación.
 
+### Contrato del facilitador
+
+En **Mi postulación**, cuando el administrador aprobó la postulación del año y el facilitador está activo, aparece la tarjeta **Tu contrato** (`contrato-card.tsx`) con **Descargar contrato** y **Ver PDF** (31/12/2026). Es el modelo `JV26 - CONTRATO FACILITADORES`: contrato de prestación de servicios más el Manual de Funciones, 5 hojas A4, dibujado en `src/facilitadores/formularios/contrato.ts`.
+
+- **Quién puede:** lo decide el servidor. `GET mi-postulacion` manda `contrato` solo con `ESTADO = 'APROBADA'` y el facilitador activo. Requiere volver a correr [sql/postulacion_app_ethos.sql](sql/postulacion_app_ethos.sql).
+- **Datos:** nombre, cédula, dirección y ciudad de `FACILITADORES`. Lo que falta sale como línea en blanco y la tarjeta lo avisa.
+- **Sin firmas**, por decisión del usuario: las dos partes firman a mano.
+- **Fijo, como en el modelo:** el texto (con las erratas de tipeo corregidas), los representantes de la Editorial, los 30.000 Gs por intervención, la vigencia hasta el 31 de octubre y la fecha "01 día de marzo" del año lectivo. Si algo de eso cambia, se edita en `contrato.ts`.
+
 ### Historial de intervenciones (páginas 7 y 8)
 
 - **Buscador** (fecha, manual, observación, Sí/No, institución, grado, énfasis) y facetas **Mes** (arranca en el mes actual, como APEX) y **Fecha** (días del mes con su cantidad). **Restablecer** vuelve al mes actual.

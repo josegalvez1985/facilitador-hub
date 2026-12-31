@@ -133,7 +133,10 @@
 --          proceso: ANIOS_LECTIVOS.PROCESO_POSTULACION del año abierto (o null),
 --          facilitador: { nombre, telefono, fecha_nacimiento },
 --          postulacion: { ...la del año abierto }     (si ya la envio)
---          anterior:    { ...la mas reciente de otro año } (para precargar) }
+--          anterior:    { ...la mas reciente de otro año } (para precargar),
+--          contrato:    { anio, nombre, cedula, direccion, ciudad } (31/12/2026)
+--                       solo si la del año esta APROBADA y el facilitador
+--                       activo; los datos son los de FACILITADORES }
 --        Cada postulacion: { id, anio, fecha_registro ('YYYY-MM-DDTHH:MI'),
 --          las columnas de la tabla en minuscula (fecha_nacimiento 'YYYY-MM-DD',
 --          dias_disponibles como arreglo, los documentos como foto_url,
@@ -457,6 +460,8 @@ c_estado_inicial CONSTANT VARCHAR2(30) := 'PENDIENTE';
 -- que los administradores ya vean lo cargado (Jose, 24/11/2026). Al enviarla pasa
 -- a PENDIENTE. La app la sigue mostrando como "sin enviar".
 c_estado_borrador CONSTANT VARCHAR2(30) := 'INCOMPLETO';
+-- ESTADO que pone el administrador al aprobarla: habilita el contrato (Jose, 31/12/2026).
+c_estado_aprobada CONSTANT VARCHAR2(30) := 'APROBADA';
 -- Cloudinary: preset Signed de las postulaciones y su carpeta.
 c_preset_docs  CONSTANT VARCHAR2(60) := 'fcfacilitadores';
 c_carpeta_docs CONSTANT VARCHAR2(60) := 'postulaciones-facilitadores';
@@ -991,6 +996,29 @@ BEGIN
 
     IF l_hay_act THEN escribir('postulacion', l_actual); END IF;
     IF l_hay_ant THEN escribir('anterior', l_anterior); END IF;
+
+    -- El contrato de prestacion de servicios (Jose, 31/12/2026): la app arma el PDF solo si
+    -- viene este objeto, o sea, con la postulacion del año APROBADA y el facilitador activo
+    -- (mismo criterio de ACTIVO que cumpleanios-hoy). Los datos salen de FACILITADORES, que es
+    -- lo que el administrador aprobo, y no de una correccion posterior de la postulacion.
+    IF l_hay_act AND l_fac IS NOT NULL AND l_actual.ESTADO = c_estado_aprobada THEN
+        FOR k IN (SELECT f.NOMBRE_APELLIDO, f.NRO_CI, f.DIRECCION,
+                         (SELECT MAX(c.NOMBRE) FROM CIUDADES c
+                           WHERE c.ID_PAIS = f.ID_PAIS AND c.ID_DEPARTAMENTO = f.ID_DEPARTAMENTO
+                             AND c.ID_CIUDAD = f.ID_CIUDAD) AS CIUDAD
+                    FROM FACILITADORES f
+                   WHERE f.ID_FACILITADOR = l_fac
+                     AND NVL(UPPER(SUBSTR(TRIM(f.ACTIVO), 1, 1)), 'S') NOT IN ('N', 'I')) LOOP
+            APEX_JSON.OPEN_OBJECT('contrato');
+            w('anio', l_anio);
+            w('nombre', k.NOMBRE_APELLIDO);
+            w('cedula', k.NRO_CI);
+            w('direccion', k.DIRECCION);
+            w('ciudad', k.CIUDAD);
+            APEX_JSON.CLOSE_OBJECT;
+        END LOOP;
+    END IF;
+
     -- Lo guardado sin terminar este año (solo el de SU usuario): datos va como
     -- texto JSON, la app lo lee.
     FOR b IN (SELECT DATOS, PASO, TO_CHAR(FECHA, 'YYYY-MM-DD"T"HH24:MI') AS fecha

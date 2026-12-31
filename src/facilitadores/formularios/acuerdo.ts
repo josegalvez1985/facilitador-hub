@@ -17,7 +17,7 @@ import { NEGRO, PintorPdf, PintorSvg, type Letra, type Logo, type Pintor } from 
 import type { Documento } from './planilla';
 
 /** A4 en puntos (la unidad del dibujo). */
-const HOJA = { ancho: 595.25, alto: 842 };
+export const HOJA = { ancho: 595.25, alto: 842 };
 const MARGEN = { izq: 50, der: 32, arriba: 34, abajo: 40 };
 const ANCHO_TEXTO = HOJA.ancho - MARGEN.izq - MARGEN.der;
 /** Entre hoja y hoja, en la vista previa. */
@@ -117,7 +117,7 @@ export function directorDe(autoridades: Autoridad[]): Autoridad | null {
 }
 
 /** Sin los signos que el texto usa para negrita y subrayado. */
-const dato = (s: string) => s.replace(/[*~{}]/g, '').replace(/\s+/g, ' ').trim();
+export const dato = (s: string) => s.replace(/[*~{}]/g, '').replace(/\s+/g, ' ').trim();
 
 function completar(texto: string, d: Datos) {
   return texto.replace(/\{(\w+)\}/g, (_, k: keyof Datos) => d[k] ?? '');
@@ -128,9 +128,9 @@ function completar(texto: string, d: Datos) {
 type Estilo = { negrita: boolean; subrayado: boolean };
 type Pieza = Estilo & { s: string; ancho: number };
 /** Una palabra (sin espacios) hecha de una o más piezas con estilo. */
-type Palabra = { piezas: Pieza[]; ancho: number };
+export type Palabra = { piezas: Pieza[]; ancho: number };
 
-const letra = (e: Partial<Estilo>, tam = TAM): Letra => ({ tam, negrita: e.negrita, serif: true, color: NEGRO });
+export const letra = (e: Partial<Estilo>, tam = TAM, serif = true): Letra => ({ tam, negrita: e.negrita, serif, color: NEGRO });
 
 /** "**negrita** y ~~subrayado~~" → tramos con su estilo. */
 function tramos(texto: string): (Estilo & { s: string })[] {
@@ -144,7 +144,8 @@ function tramos(texto: string): (Estilo & { s: string })[] {
   return out;
 }
 
-function palabras(p: Pintor, texto: string, tam: number): Palabra[] {
+/** Las palabras medidas en Times, o en Helvetica con `serif` en false. */
+export function palabras(p: Pintor, texto: string, tam: number, serif = true): Palabra[] {
   const out: Palabra[] = [];
   let actual: Pieza[] = [];
   const cerrar = () => {
@@ -155,7 +156,7 @@ function palabras(p: Pintor, texto: string, tam: number): Palabra[] {
     t.s.split(/(\s+)/).forEach((trozo) => {
       if (!trozo) return;
       if (/^\s+$/.test(trozo)) return cerrar();
-      actual.push({ ...t, s: trozo, ancho: p.ancho(trozo, letra(t, tam)) });
+      actual.push({ ...t, s: trozo, ancho: p.ancho(trozo, letra(t, tam, serif)) });
     });
   }
   cerrar();
@@ -163,7 +164,7 @@ function palabras(p: Pintor, texto: string, tam: number): Palabra[] {
 }
 
 /** Corta las palabras en líneas de `ancho` como máximo. */
-function lineas(ps: Palabra[], espacio: number, ancho: number): Palabra[][] {
+export function lineas(ps: Palabra[], espacio: number, ancho: number): Palabra[][] {
   const out: Palabra[][] = [];
   let linea: Palabra[] = [];
   let usado = 0;

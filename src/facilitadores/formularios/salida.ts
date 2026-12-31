@@ -56,6 +56,7 @@ async function leerJpeg(modulo: number): Promise<Logo | null> {
 let logo: Promise<Logo | null> | null = null;
 let logoJv: Promise<Logo | null> | null = null;
 let firmaAcuerdo: Promise<Logo | null> | null = null;
+let logoEthos: Promise<Logo | null> | null = null;
 
 /**
  * El logo de los formularios. Es una copia JPEG de 200 px de public/logo.png: jsPDF la inserta sin
@@ -71,6 +72,13 @@ export function cargarImagenesAcuerdo(): Promise<{ logo: Logo | null; firma: Log
   logoJv ??= leerJpeg(require('../../../assets/images/logo-jv.jpg'));
   firmaAcuerdo ??= leerJpeg(require('../../../assets/images/firma-acuerdo.jpg'));
   return Promise.all([logoJv, firmaAcuerdo]).then(([l, f]) => ({ logo: l, firma: f }));
+}
+
+/** Los dos logos del Contrato del facilitador. Sin firmas, a propósito: se firma a mano. */
+export function cargarImagenesContrato(): Promise<{ logoEthos: Logo | null; logoJv: Logo | null }> {
+  logoEthos ??= leerJpeg(require('../../../assets/images/logo-ethos.jpg'));
+  logoJv ??= leerJpeg(require('../../../assets/images/logo-jv.jpg'));
+  return Promise.all([logoEthos, logoJv]).then(([e, j]) => ({ logoEthos: e, logoJv: j }));
 }
 
 /* ---- Web: pestaña nueva o descarga ------------------------------------------------------------ */
@@ -167,7 +175,7 @@ async function guardarEnCarpeta(base64: string, nombre: string, mimeType: string
 /* ---- Lo que llama la pantalla ----------------------------------------------------------------- */
 
 /** El PDF del documento. En la web, llamarla dentro del toque y sin await previo. */
-export function sacarPdf(d: Documento): Promise<void> {
+export function sacarPdf(d: Pick<Documento, 'archivo' | 'pdf'>): Promise<void> {
   const nombre = `${d.archivo}.pdf`;
   if (Platform.OS === 'web') return abrirEnPestana(async () => d.pdf(await cargarJsPdf()).output('blob'), nombre, 'el PDF');
   return (async () => {
@@ -183,7 +191,7 @@ export function sacarPdf(d: Documento): Promise<void> {
  * Descarga el PDF: en la web, al dispositivo (carpeta de descargas del navegador); en el APK, en la
  * carpeta que elija el usuario. Lanza `Cancelado` si cierra el selector sin elegir.
  */
-export function descargarPdf(d: Documento): Promise<void> {
+export function descargarPdf(d: Pick<Documento, 'archivo' | 'pdf'>): Promise<void> {
   const nombre = `${d.archivo}.pdf`;
   return (async () => {
     const m = await cargarJsPdf();
